@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front-End</title>
+</head>
+<body>
+    
+    <h1>Welcome to the Front-End Page</h1>
+    <button>Click Me</button>
+
+ <!-- Form  -->
+<form id= "contact-form">
+<input id="name" placeholder="name">
+<textarea id="message" placeholder="message"></textarea>
+<button>Submit</button>
+</form> 
+
+
+<script>
+const heading = document.querySelector('h1');
+const button = document.querySelector('button');
+
+button.addEventListener('click', () => {
+  fetch('http://localhost:5000/message') //  use http unless SSL is configured
+    .then(response => {                  // consistent variable name
+      if (!response.ok) {
+        throw new Error(`Server error: ${response.status} ${response.statusText}`);
+      }
+      return response.json();
+    })
+    .then(data => {
+      heading.textContent = data.message; //  update heading with server message
+    })
+    .catch(err => {
+      console.error(err);
+    });
+});
+
+const form = document.getElementById('contact-form')
+const nameInput = document.getElementById('name')
+const messageTextarea = document.getElementById('message')
+
+form.addEventListener('submit', (e)=> {
+    e.preventDefault()
+// what is (e). This is the callback function that runs when the form is submitted. The  parameter is the event object representing the submit action.   
+    const name = nameInput.value
+    const message= messageTextarea.value
+
+    fetch('http://localhost:5000/message',{
+        method: 'POST',
+        headers: {
+            'content-type': 'application/json' // - you’re telling the server:
+// “I’m sending JSON data.”
+
+        },
+        body: JSON.stringify({name, message}) 
+    })
+    .then(response=>response.json())
+    .then(data=>{
+        console.log('Response from server', data)
+    })
+
+})
+
+
+</script>
+       
+</body>
+</html>
