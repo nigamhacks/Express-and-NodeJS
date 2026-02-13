@@ -7,6 +7,15 @@ router.get("/", (req, res) => {
   res.json(products);
 });
 
+
+router.get('/special', (req,res)=>{
+    const specialProducts= {
+        name: 'Coding is Good course',
+        price: 50
+    }
+    res.json(specialProducts)
+})
+
 router.get("/:id", (req, res) => {
   const id = Number(req.params.id);
   const requestedProduct = products.find(product => product.id === id);
